@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<section class="form-card"><h1>{{ "Edit offer" if offer.id else "Add new offer" }}</h1><form method="post" enctype="multipart/form-data">
+<label>Product name / ಉತ್ಪನ್ನದ ಹೆಸರು<input name="title" required value="{{ offer.title or '' }}"></label>
+<label>Description / ವಿವರ<textarea name="description">{{ offer.description or '' }}</textarea></label>
+<div class="two"><label>Original price<input name="price" value="{{ offer.price or '' }}" placeholder="₹1,999"></label><label>Offer price<input name="offer_price" value="{{ offer.offer_price or '' }}" placeholder="₹999"></label></div>
+<label>Category<input name="category" value="{{ offer.category or 'General' }}"></label>
+<label>Affiliate URL / ಖರೀದಿ ಲಿಂಕ್<input type="url" name="affiliate_url" required value="{{ offer.affiliate_url or '' }}" placeholder="https://..."></label>
+<label>Product photo / ಫೋಟೋ<input type="file" name="image" accept=".png,.jpg,.jpeg,.webp"></label>
+<label class="check"><input type="checkbox" name="active" {% if offer.active or not offer.id %}checked{% endif %}> Publish offer / Website ನಲ್ಲಿ ತೋರಿಸು</label>
+<button class="buy">Save Offer / ಉಳಿಸು</button></form></section>{% endblock %}

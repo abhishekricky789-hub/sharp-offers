@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title or "Sharp Offers" }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header><a class="brand" href="{{ url_for('home') }}">⚡ Sharp Offers</a><nav><a href="{{ url_for('home') }}">Offers</a><a href="{{ url_for('login') }}">Owner Login</a></nav></header>
+<main>{% with messages = get_flashed_messages() %}{% if messages %}<div class="flash">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer>Sharp Offers · Kannada + English · Affiliate links may earn us a commission.</footer></body></html>

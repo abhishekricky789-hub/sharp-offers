@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><span class="eyebrow">SMART SHOPPING • BEST DEALS</span><h1>Find offers. Shop smarter.</h1><p>ನಿಮಗೆ ಇಷ್ಟವಾದ offers ನೋಡಿ — ನಿಮ್ಮ ಖರೀದಿಗೆ ವಿಶ್ವಾಸಾರ್ಹ ಅಂಗಡಿಗೆ ಹೋಗಿ.</p>
+<form class="search"><input name="q" value="{{ q }}" placeholder="Search offers / ಆಫರ್ ಹುಡುಕಿ"><button>Search</button></form></section>
+<h2>Latest Offers / ಹೊಸ ಆಫರ್‌ಗಳು</h2><section class="grid">
+{% for o in offers %}<article class="product">
+{% if o.image %}<img src="{{ url_for('static', filename='uploads/' + o.image) }}" alt="{{ o.title }}">{% else %}<div class="placeholder">SHARP<br>OFFER</div>{% endif %}
+<div class="product-body"><span class="category">{{ o.category }}</span><h3>{{ o.title }}</h3><p>{{ o.description }}</p>
+<div class="prices">{% if o.price %}<del>{{ o.price }}</del>{% endif %}<strong>{{ o.offer_price or o.price }}</strong></div>
+<a class="buy" href="{{ url_for('go', offer_id=o.id) }}" target="_blank" rel="nofollow sponsored noopener">Buy Now / ಈಗ ಖರೀದಿಸಿ ↗</a></div></article>
+{% else %}<p>No offers published yet. / ಇನ್ನೂ offers ಸೇರಿಸಿಲ್ಲ.</p>{% endfor %}</section>{% endblock %}
