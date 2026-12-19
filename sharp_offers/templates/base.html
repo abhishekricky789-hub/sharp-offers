@@ -1,6 +1,45 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ title or "Sharp Offers" }}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
-<body><header><a class="brand" href="{{ url_for('home') }}">⚡ Sharp Offers</a><nav><a href="{{ url_for('home') }}">Offers</a><a href="{{ url_for('login') }}">Owner Login</a></nav></header>
-<main>{% with messages = get_flashed_messages() %}{% if messages %}<div class="flash">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
-<footer>Sharp Offers · Kannada + English · Affiliate links may earn us a commission.</footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ title or "Sharp Offers" }}</title>
+  <meta name="description" content="{{ meta_description or 'Sharp Offers — Discover daily deals, discounts, and curated shopping offers.' }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a class="brand" href="{{ url_for('home') }}">⚡ Sharp Offers</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="{{ url_for('home') }}">Offers</a>
+      <a href="{{ url_for('about_us') }}">About Us</a>
+      <a href="{{ url_for('contact_us') }}">Contact Us</a>
+      <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a>
+      <a href="{{ url_for('affiliate_disclosure') }}">Affiliate Disclosure</a>
+      <a href="{{ url_for('login') }}">Owner Login</a>
+    </nav>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">
+          {% for message in messages %}
+            <p>{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <div class="footer-links">
+      <a href="{{ url_for('home') }}">Offers</a>
+      <a href="{{ url_for('about_us') }}">About Us</a>
+      <a href="{{ url_for('contact_us') }}">Contact Us</a>
+      <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a>
+      <a href="{{ url_for('affiliate_disclosure') }}">Affiliate Disclosure</a>
+    </div>
+    <p>Sharp Offers · Kannada + English · Qualifying affiliate links may earn us a commission at no extra cost to you.</p>
+  </footer>
+</body>
+</html>

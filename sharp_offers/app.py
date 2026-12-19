@@ -1,5 +1,6 @@
 
 import os
+import re
 import secrets
 from datetime import datetime
 from functools import wraps
@@ -65,6 +66,35 @@ class Admin(db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
 
 
+# Contact Message Database Model
+class ContactMessage(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(120), nullable=False)
+    email = db.Column(db.String(160), nullable=False)
+    subject = db.Column(db.String(200), nullable=False)
+    message = db.Column(db.Text, nullable=False)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+
+def get_csrf_token():
+    token = session.get("csrf_token")
+    if not token:
+        token = secrets.token_urlsafe(32)
+        session["csrf_token"] = token
+    return token
+
+
+def validate_csrf_token():
+    session_token = session.get("csrf_token")
+    form_token = request.form.get("csrf_token", "")
+    return bool(session_token and form_token and secrets.compare_digest(session_token, form_token))
+
+
+@app.context_processor
+def inject_csrf_token():
+    return {"csrf_token": get_csrf_token}
+
+
 # Admin Login Protection
 def admin_required(fn):
     @wraps(fn)
@@ -113,6 +143,84 @@ def go(offer_id):
     db.session.commit()
 
     return redirect(offer.affiliate_url)
+
+
+# Public Informational Pages
+@app.route("/about-us")
+def about_us():
+    return render_template(
+        "about.html",
+        title="About Us | Sharp Offers",
+        meta_description="Learn how Sharp Offers helps shoppers discover daily deals, discounts, and curated shopping offers."
+    )
+
+
+@app.route("/contact-us", methods=["GET", "POST"])
+def contact_us():
+    errors = []
+    form_data = {"name": "", "email": "", "subject": "", "message": ""}
+
+    if request.method == "POST":
+        if not validate_csrf_token():
+            errors.append("Security check failed. Please refresh the page and try again.")
+        else:
+            name = request.form.get("name", "").strip()
+            email = request.form.get("email", "").strip()
+            subject = request.form.get("subject", "").strip()
+            message = request.form.get("message", "").strip()
+            form_data = {
+                "name": name,
+                "email": email,
+                "subject": subject,
+                "message": message,
+            }
+
+            if not name or len(name) > 120:
+                errors.append("Please enter your name (1-120 characters).")
+            if not email or len(email) > 160 or not re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", email):
+                errors.append("Please enter a valid email address.")
+            if not subject or len(subject) > 200:
+                errors.append("Please enter a subject (1-200 characters).")
+            if not message or len(message) < 10 or len(message) > 3000:
+                errors.append("Please enter a message (10-3000 characters).")
+
+            if not errors:
+                entry = ContactMessage(
+                    name=name,
+                    email=email,
+                    subject=subject,
+                    message=message,
+                )
+                db.session.add(entry)
+                db.session.commit()
+                flash("Thank you! Your message has been received.")
+                return redirect(url_for("contact_us"))
+
+    return render_template(
+        "contact.html",
+        title="Contact Us | Sharp Offers",
+        meta_description="Contact Sharp Offers using our secure online contact form for questions, feedback, or deal inquiries.",
+        errors=errors,
+        form_data=form_data,
+    )
+
+
+@app.route("/privacy-policy")
+def privacy_policy():
+    return render_template(
+        "privacy.html",
+        title="Privacy Policy | Sharp Offers",
+        meta_description="Read the Sharp Offers Privacy Policy covering data collection, cookies, third-party links, and user privacy."
+    )
+
+
+@app.route("/affiliate-disclosure")
+def affiliate_disclosure():
+    return render_template(
+        "affiliate_disclosure.html",
+        title="Affiliate Disclosure | Sharp Offers",
+        meta_description="Read the Sharp Offers Affiliate Disclosure explaining how qualifying affiliate links may earn a commission at no extra cost."
+    )
 
 
 # Owner Login

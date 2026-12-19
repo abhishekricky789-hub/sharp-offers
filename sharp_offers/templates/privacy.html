@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-card">
+  <span class="eyebrow">LEGAL &amp; PRIVACY</span>
+  <h1>Privacy Policy</h1>
+  <p>
+    Your privacy matters to us. This Privacy Policy explains what information may be collected when you
+    visit <strong>Sharp Offers</strong>, how it is used, and how your privacy is protected.
+  </p>
+
+  <h2>1. Information We May Collect</h2>
+  <ul class="info-list">
+    <li><strong>Contact Form Details:</strong> If you submit a message through our Contact Us page, we collect the name, email address, subject, and message you provide so we can respond to your inquiry.</li>
+    <li><strong>Basic Usage Data:</strong> Standard server logs and aggregate click counts on deal links may be recorded to keep the website reliable and understand which offers are most helpful.</li>
+  </ul>
+
+  <h2>2. Cookies</h2>
+  <p>
+    Sharp Offers uses essential session cookies for security (such as CSRF protection on forms and admin session handling).
+    Third-party shopping websites you visit through outbound links may use their own cookies according to their respective policies.
+  </p>
+
+  <h2>3. How We Use Information</h2>
+  <p>
+    Information submitted via the contact form is used solely to review and respond to your message.
+    We do not sell your personal information to third parties.
+  </p>
+
+  <h2>4. Third-Party Links</h2>
+  <p>
+    Sharp Offers contains links to external third-party shopping websites. Once you leave Sharp Offers,
+    we are not responsible for the privacy practices or content of those external sites. Please review their privacy policies before sharing personal or payment details.
+  </p>
+
+  <h2>5. Contact</h2>
+  <p>
+    If you have questions about this Privacy Policy, please reach out through our
+    <a href="{{ url_for('contact_us') }}">Contact Us</a> page.
+  </p>
+</section>
+{% endblock %}
